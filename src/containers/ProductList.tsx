@@ -15,10 +15,13 @@ const ProductList = () => {
     }, [])
 
     return (
-        <div className="flex flex-wrap justify-center items-center">
-            {products.map((product: any) => (
-                <ProductCard product={product} key={product.id}></ProductCard>
-            ))}
+        <div>
+            <h1 className="mb-3">Product List</h1>
+            <div className="flex flex-wrap justify-center items-center">
+                {products.map((product: any) => (
+                    <ProductCard product={product} key={product.id}></ProductCard>
+                ))}
+            </div>
         </div>
     )
 }
