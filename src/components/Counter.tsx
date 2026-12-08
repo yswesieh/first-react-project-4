@@ -1,15 +1,8 @@
 import {useState} from "react";
+import useCounter from "../hooks/useCounter.tsx";
 
 const Counter = () => {
-    const [counter, setCounter] = useState(0);
-
-    const increment = () => {
-        setCounter(counter + 1);
-    }
-    const decrement = () => {
-        if (counter <= 0) return;
-        setCounter(counter - 1);
-    }
+    const { counter, increment, decrement  } = useCounter(0);
 
     return (
         <div className="my-4 flex justify-center items-center gap-4">
