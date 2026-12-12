@@ -1,14 +1,33 @@
-import {useState} from "react";
+import {use, useEffect, useState} from "react";
 
 const Footer = () => {
-    const [value, setValue] = useState(1); //
+    const [filter, setFilter] = useState(0);
+
+    useEffect(() => {
+        // fetch data
+        console.log("Component Did Mount");
+
+
+        return () => {
+            // cleanup
+            console.log("Component Will UnMount");
+        }
+    }, []);
+
+
+
+    useEffect(() => {
+        console.log("Component Did Update");
+    });
+
+    useEffect(() => {
+        console.log("count updated");
+        console.log("Component Did Update by filter");
+    }, [filter]);
+
 
     return (
-      <div className="h-25 p-4 bg-blue-100 flex justify-between items-center">
-          {value === 0 &&
-              <a href="https://github.com/Joseph-M-M">Github</a>
-          }
-          <a href="https://www.linkedin.com/in/joseph-m-m/">LinkedIn</a>
+      <div>
       </div>
   )
 }

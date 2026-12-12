@@ -1,17 +1,17 @@
-import { useState } from "react";
+import {useState} from "react";
 
-const useCounter = (initValue: number = 0) => {
-    const [counter, setCounter] = useState<number>(initValue);
+const useCounter = (intialValue) => {
+    const [counter, setCounter] = useState(intialValue);
 
     const increment = () => {
-        setCounter((prev) => prev + 1);
-    };
-
+        setCounter(counter + 1);
+    }
     const decrement = () => {
-        setCounter((prev) => (prev <= 0 ? prev : prev - 1));
-    };
+        if (counter <= 0) return;
+        setCounter(counter - 1);
+    }
+
 
     return { counter, increment, decrement };
 };
-
 export default useCounter;

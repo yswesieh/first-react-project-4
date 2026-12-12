@@ -21,7 +21,6 @@ function App() {
             <Route path="/product-list" element={<ProductList />} />
             <Route path="/product-details/:id" element={<ProductDetails />} />
 
-
             <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer></Footer>

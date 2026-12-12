@@ -4,6 +4,7 @@ import {useEffect, useState} from "react";
 const ProductDetails = () => {
     const { id } = useParams();
     const [ product, setProduct ] = useState<any>({});
+    const [ filter, setFilter ] = useState<any>({});
 
     const fetchData = async () => {
         const response = await fetch(`https://6b0e642d9c7de9cee40628d1.mockapi.io/api/v1/products/${id}`);
@@ -12,8 +13,18 @@ const ProductDetails = () => {
     }
 
     useEffect(() => {
+        console.log("Component Did Mount");
         fetchData();
+
     }, [])
+
+    useEffect(() => {
+        console.log("Component Did Update"); //
+    })
+
+    useEffect(() => {
+        console.log("Component Did Update when filter changes"); //
+    }, [filter]);
 
     return (
         <div>
